@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo — Plataforma de Mercados y Ferias Locales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ENCABEZADO GLOBAL Y NAVEGACIÓN POR PESTAÑAS -->
+  <header class="main-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div>
+          <h1>Mercado Vivo</h1>
+          <p class="brand-subtitle">Ferias y mercados locales conectados</p>
+        </div>
+      </div>
+
+      <nav class="tabs-nav" role="tablist" aria-label="Perfiles de comprador">
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          id="tab-planificadores"
+          aria-selected="true"
+          aria-controls="view-planificadores"
+          data-target="view-planificadores">
+          Planificadores
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-exploradores"
+          aria-selected="false"
+          aria-controls="view-exploradores"
+          data-target="view-exploradores">
+          Exploradores
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-asistencia"
+          aria-selected="false"
+          aria-controls="view-asistencia"
+          data-target="view-asistencia">
+          Asistencia digital
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container main-content">
+    <!-- ÁREA GLOBAL DE RETROALIMENTACIÓN -->
+    <div id="global-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- =========================================================
+         INTERFAZ 1: COMPRADORES PLANIFICADORES (VISIBLE POR DEFECTO)
+         ========================================================= -->
+    <section
+      id="view-planificadores"
+      class="view-section"
+      role="tabpanel"
+      aria-labelledby="tab-planificadores">
+      
+      <div class="section-header">
+        <h2>Planifica tu visita al mercado</h2>
+        <p>Consulta horarios en tiempo real, compara precios por puesto y verifica estacionamiento y medios de pago.</p>
+      </div>
+
+      <!-- MÓDULO IA SIMULADA: PLANIFICADORES -->
+      <aside class="ai-card" aria-label="Recomendación inteligente de mercado">
+        <div class="ai-header">
+          <span class="ai-badge">✨ Asistente IA de Planificación</span>
+          <span class="ai-status" id="ai-plan-status">Sugerencia activa</span>
+        </div>
+        <p id="ai-plan-text" class="ai-message">
+          Según tu horario matutino y presupuesto económico, te recomendamos visitar el <strong>Mercado Central San Isidro</strong> antes de las 10:00 a. m. para ahorrar hasta un 18% en verduras frescas y encontrar estacionamiento libre.
+        </p>
+        <div id="ai-plan-modifier" class="ai-modifier hidden">
+          <label for="ai-plan-priority">Prioridad de recomendación:</label>
+          <select id="ai-plan-priority">
+            <option value="ahorro">Mayor ahorro / Presupuesto bajo</option>
+            <option value="cercania">Cercanía y fácil estacionamiento</option>
+            <option value="tarde">Horario extendido (tarde/noche)</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ai-plan-apply">Aplicar cambio</button>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ai-plan-accept">Aceptar recomendación</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-ai-plan-modify">Modificar</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-ai-plan-reject">Rechazar</button>
+        </div>
+      </aside>
+
+      <!-- FILTROS Y BUSCADOR DE MERCADOS -->
+      <form id="market-filter-form" class="filter-panel" aria-label="Filtrar mercados">
+        <div class="filter-group">
+          <label for="search-market">Buscar mercado o producto</label>
+          <input type="text" id="search-market" placeholder="Ej. Mercado Norte, papa, pescado...">
+        </div>
+        <div class="filter-group">
+          <label for="filter-location">Ubicación</label>
+          <select id="filter-location">
+            <option value="todas">Todas las zonas</option>
+            <option value="centro">Zona Centro</option>
+            <option value="norte">Zona Norte</option>
+            <option value="sur">Zona Sur</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-schedule">Horario</label>
+          <select id="filter-schedule">
+            <option value="todos">Cualquier horario</option>
+            <option value="manana">Mañana (06:00 - 13:00)</option>
+            <option value="tarde">Tarde (13:00 - 20:00)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-budget">Presupuesto</label>
+          <select id="filter-budget">
+            <option value="todos">Todos los niveles</option>
+            <option value="economico">Económico ($)</option>
+            <option value="moderado">Moderado ($$)</option>
+            <option value="gourmet">Especializado / Orgánico ($$$)</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Filtrar mercados</button>
+          <button type="button" id="btn-reset-markets" class="btn btn-outline">Limpiar</button>
+        </div>
+      </form>
+
+      <!-- RESULTADOS DE MERCADOS -->
+      <div id="markets-grid" class="cards-grid two-cols" aria-live="polite">
+        <!-- Renderizado dinámicamente desde script.js -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 2: COMPRADORES EXPLORADORES
+         ========================================================= -->
+    <section
+      id="view-exploradores"
+      class="view-section hidden"
+      role="tabpanel"
+      aria-labelledby="tab-exploradores">
+
+      <div class="section-header">
+        <h2>Explora productos frescos y ofertas de temporada</h2>
+        <p>Descubre cosechas locales, arma tu lista de compras y recibe ideas de recetas saludables.</p>
+      </div>
+
+      <!-- MÓDULO IA SIMULADA: EXPLORADORES -->
+      <aside class="ai-card" aria-label="Recomendación inteligente de productos y recetas">
+        <div class="ai-header">
+          <span class="ai-badge">✨ Asistente IA Culinario</span>
+          <span class="ai-status" id="ai-exp-status">Sugerencia personalizada</span>
+        </div>
+        <p id="ai-exp-text" class="ai-message">
+          <strong>Idea de temporada:</strong> Esta semana el <em>Mango Kent</em> y la <em>Palta Hass</em> están en su punto óptimo. Te sugerimos preparar una <strong>Ensalada Fresca Tropical</strong> agregando estos 2 ingredientes a tu lista con 15% de descuento.
+        </p>
+        <div id="ai-exp-modifier" class="ai-modifier hidden">
+          <label for="ai-exp-preference">¿Qué prefieres explorar hoy?</label>
+          <select id="ai-exp-preference">
+            <option value="saludable">Comida saludable y ensaladas</option>
+            <option value="ahorro">Ofertas máximas de la semana</option>
+            <option value="jugos">Frutas para jugos y desayunos</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ai-exp-apply">Actualizar idea</button>
+        </div>
+        <div class="ai-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ai-exp-accept">Agregar sugerencia a mi lista</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-ai-exp-modify">Modificar gusto</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-ai-exp-reject">Rechazar</button>
+        </div>
+      </aside>
+
+      <!-- CATEGORÍAS DE PRODUCTOS -->
+      <div class="category-bar" role="group" aria-label="Categorías de productos">
+        <button type="button" class="cat-btn active" data-category="todos">Todos los productos</button>
+        <button type="button" class="cat-btn" data-category="frutas">Frutas frescas</button>
+        <button type="button" class="cat-btn" data-category="verduras">Verduras y hortalizas</button>
+        <button type="button" class="cat-btn" data-category="ofertas">Ofertas del día</button>
+        <button type="button" class="cat-btn" data-category="temporada">De temporada</button>
+      </div>
+
+      <!-- DISEÑO DIVIDIDO: CATÁLOGO + LISTA DE COMPRAS -->
+      <div class="explorer-layout">
+        <div class="catalog-area">
+          <div id="products-grid" class="cards-grid three-cols" aria-live="polite">
+            <!-- Renderizado dinámicamente desde script.js -->
+          </div>
+        </div>
+
+        <aside class="shopping-list-panel" aria-label="Mi lista de compras">
+          <div class="panel-header-dark">
+            <h3>🛒 Mi Lista de Compras</h3>
+            <span id="list-count-badge" class="badge-orange">0 ítems</span>
+          </div>
+          <div class="panel-body">
+            <ul id="shopping-list-items" class="shopping-list">
+              <li class="empty-msg">Tu lista está vacía. Agrega productos del catálogo.</li>
+            </ul>
+            <div class="list-summary">
+              <span>Total estimado:</span>
+              <strong id="shopping-list-total">$0.00</strong>
+            </div>
+            <div class="list-actions">
+              <button type="button" id="btn-save-list" class="btn btn-primary btn-block">Guardar lista</button>
+              <button type="button" id="btn-clear-list" class="btn btn-outline btn-block">Vaciar lista</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INTERFAZ 3: COMPRADORES QUE NECESITAN ASISTENCIA DIGITAL
+         ========================================================= -->
+    <section
+      id="view-asistencia"
+      class="view-section hidden accessible-mode"
+      role="tabpanel"
+      aria-labelledby="tab-asistencia">
+
+      <div class="accessible-wrapper">
+        <!-- BIENVENIDA CLARA -->
+        <div class="welcome-box">
+          <h2>👋 ¡Bienvenido a Mercado Vivo!</h2>
+          <p class="lead-text">
+            Aquí puedes consultar si hay productos disponibles y hacer tu pedido paso a paso de manera fácil y segura. Si te equivocas, puedes corregirlo en cualquier momento.
+          </p>
+        </div>
+
+        <!-- ASISTENTE VIRTUAL GUIADO (IA SIMULADA) -->
+        <aside class="ai-card ai-accessible" aria-label="Asistente virtual paso a paso">
+          <div class="ai-header">
+            <span class="ai-badge">🤝 Guía Virtual Paso a Paso</span>
+            <span class="ai-status" id="ai-ast-step-indicator">Paso 1 de 3</span>
+          </div>
+          <p id="ai-ast-text" class="ai-message large-text">
+            <strong>Paso 1:</strong> Primero revisa si el producto que buscas está disponible hoy. Te sugiero empezar consultando <strong>Canasta Básica de Verduras</strong>.
+          </p>
+          <div id="ai-ast-modifier" class="ai-modifier hidden">
+            <label for="ai-ast-quick-choice">Elige otro producto sugerido:</label>
+            <select id="ai-ast-quick-choice" class="large-input">
+              <option value="Canasta Básica de Verduras">Canasta Básica de Verduras ($12.00)</option>
+              <option value="Caja de Frutas de Estación">Caja de Frutas de Estación ($10.00)</option>
+              <option value="Pack Desayuno (Pan, Queso y Huevos)">Pack Desayuno ($8.50)</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-ai-ast-apply">Usar este producto</button>
+          </div>
+          <div class="ai-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-ai-ast-accept">Aceptar ayuda</button>
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-ai-ast-modify">Cambiar sugerencia</button>
+            <button type="button" class="btn btn-outline btn-lg" id="btn-ai-ast-reject">Continuar solo</button>
+          </div>
+        </aside>
+
+        <!-- BLOQUE 1: CONSULTA RÁPIDA DE DISPONIBILIDAD -->
+        <div class="step-card">
+          <h3>1. Consulta si hay producto disponible</h3>
+          <div class="accessible-form-row">
+            <label for="stock-product-select" class="large-label">Selecciona el producto que buscas:</label>
+            <select id="stock-product-select" class="large-input">
+              <option value="Canasta Básica de Verduras">Canasta Básica de Verduras ($12.00)</option>
+              <option value="Caja de Frutas de Estación">Caja de Frutas de Estación ($10.00)</option>
+              <option value="Pack Desayuno (Pan, Queso y Huevos)">Pack Desayuno ($8.50)</option>
+              <option value="Pescado Fresco del Día (1 kg)">Pescado Fresco del Día ($9.00)</option>
+              <option value="Miel Pura de Abeja (500 g)">Miel Pura de Abeja ($7.00)</option>
+            </select>
+            <button type="button" id="btn-check-stock" class="btn btn-secondary btn-lg btn-block">
+              🔍 Consultar disponibilidad ahora
+            </button>
+          </div>
+          <div id="stock-result-box" class="stock-result hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- BLOQUE 2: FORMULARIO SENCILLO DE PEDIDO -->
+        <div class="step-card">
+          <h3>2. Realiza tu pedido sencillo</h3>
+          <form id="assisted-order-form" novalidate>
+            <div class="form-field-lg">
+              <label for="order-product" class="large-label">¿Qué producto deseas pedir?</label>
+              <select id="order-product" class="large-input" required>
+                <option value="">-- Toca aquí para elegir un producto --</option>
+                <option value="Canasta Básica de Verduras" data-price="12.00">Canasta Básica de Verduras - $12.00</option>
+                <option value="Caja de Frutas de Estación" data-price="10.00">Caja de Frutas de Estación - $10.00</option>
+                <option value="Pack Desayuno (Pan, Queso y Huevos)" data-price="8.50">Pack Desayuno (Pan, Queso y Huevos) - $8.50</option>
+                <option value="Pescado Fresco del Día (1 kg)" data-price="9.00">Pescado Fresco del Día (1 kg) - $9.00</option>
+                <option value="Miel Pura de Abeja (500 g)" data-price="7.00">Miel Pura de Abeja (500 g) - $7.00</option>
+              </select>
+            </div>
+
+            <div class="form-field-lg">
+              <label for="order-quantity" class="large-label">¿Cuántas unidades necesitas?</label>
+              <div class="qty-control-lg">
+                <button type="button" id="btn-qty-minus" class="btn btn-secondary btn-lg" aria-label="Disminuir cantidad">−</button>
+                <input type="number" id="order-quantity" class="large-input text-center" value="1" min="1" max="10" required>
+                <button type="button" id="btn-qty-plus" class="btn btn-secondary btn-lg" aria-label="Aumentar cantidad">+</button>
+              </div>
+            </div>
+
+            <div class="form-field-lg">
+              <label for="order-customer-name" class="large-label">Tu nombre completo:</label>
+              <input type="text" id="order-customer-name" class="large-input" placeholder="Ejemplo: María González" required>
+            </div>
+
+            <div class="form-field-lg">
+              <label for="order-delivery-mode" class="large-label">¿Cómo deseas recibir tu pedido?</label>
+              <select id="order-delivery-mode" class="large-input">
+                <option value="Recojo en puesto preferente (sin fila)">Recojo en puesto preferente (sin fila)</option>
+                <option value="Entrega a domicilio en el barrio">Entrega a domicilio en el barrio</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <!-- BLOQUE 3: RESUMEN Y CONFIRMACIÓN -->
+        <div class="step-card summary-card-lg">
+          <h3>3. Revisa y confirma tu pedido</h3>
+          <div id="order-summary-box" class="summary-details">
+            <p><strong>Producto seleccionado:</strong> <span id="sum-product">Ninguno seleccionado</span></p>
+            <p><strong>Cantidad:</strong> <span id="sum-qty">1</span></p>
+            <p><strong>Modalidad:</strong> <span id="sum-mode">Recojo en puesto preferente (sin fila)</span></p>
+            <p class="total-line-lg"><strong>Total a pagar:</strong> <span id="sum-total">$0.00</span></p>
+          </div>
+
+          <div class="accessible-buttons-stack">
+            <button type="button" id="btn-confirm-order" class="btn btn-primary btn-lg btn-block">
+              ✅ Confirmar mi pedido
+            </button>
+            <button type="button" id="btn-edit-order" class="btn btn-secondary btn-lg btn-block">
+              ✏️ Corregir datos del pedido
+            </button>
+            <button type="button" id="btn-cancel-order" class="btn btn-outline btn-lg btn-block">
+              ❌ Cancelar y borrar todo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SENCILLO PARA DETALLES DE MERCADO (PLANIFICADORES) -->
+  <div id="market-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-market-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-market-title">Detalles del Mercado</h3>
+        <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modal-market-body" class="modal-body">
+        <!-- Contenido dinámico -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-ok" class="btn btn-primary">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <p>Mercado Vivo — Diseño Centrado en el Usuario y Accesibilidad WCAG AA</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

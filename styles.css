@@ -1,0 +1,808 @@
+/* =========================================================
+   PALETA DE COLORES REGLA 60-30-10 Y VARIABLES GLOBALES
+   - 60% Fondo principal: #F1F6EC (Verde muy claro)
+   - 30% Estructura y encabezados: #356B45 (Verde oscuro)
+   - 10% Acciones y énfasis: #E99A42 (Naranja)
+   ========================================================= */
+:root {
+  --bg-main: #F1F6EC;
+  --surface-white: #FFFFFF;
+  --primary-green: #356B45;
+  --primary-green-dark: #264E32;
+  --accent-orange: #E99A42;
+  --accent-orange-hover: #D4842B;
+  --text-dark: #1B2A1E;
+  --text-muted: #4A5D4E;
+  --border-color: #C8D6C3;
+  --success-bg: #DFF2E1;
+  --success-text: #1B5E20;
+  --error-bg: #FDECEA;
+  --error-text: #991B1B;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(38, 78, 50, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   ENCABEZADO Y PESTAÑAS DE NAVEGACIÓN (30% VERDE OSCURO)
+   ========================================================= */
+.main-header {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  padding: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+  color: #E2EFE5;
+}
+
+.tabs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 2px solid transparent;
+  padding: 0.65rem 1.15rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.tab-btn:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* Estado Activo de Pestaña (10% Naranja con contraste WCAG AA) */
+.tab-btn.active {
+  background-color: var(--accent-orange);
+  color: #1B2A1E;
+  border-color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL Y RETROALIMENTACIÓN
+   ========================================================= */
+.main-content {
+  flex: 1;
+  padding: 1.75rem 1rem 3rem;
+}
+
+.section-header {
+  margin-bottom: 1.25rem;
+  border-left: 5px solid var(--primary-green);
+  padding-left: 0.9rem;
+}
+
+.section-header h2 {
+  color: var(--primary-green-dark);
+  font-size: 1.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.feedback-banner {
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  border-left: 6px solid var(--primary-green);
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.feedback-banner.error {
+  border-left-color: #B91C1C;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* =========================================================
+   BOTONES CONSISTENTES (10% NARANJA PARA ACCIÓN PRINCIPAL)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--primary-green-dark);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: #1B2A1E;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-orange-hover);
+}
+
+.btn-secondary {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-green-dark);
+}
+
+.btn-outline {
+  background-color: var(--surface-white);
+  color: var(--primary-green-dark);
+  border-color: var(--primary-green);
+}
+
+.btn-outline:hover {
+  background-color: #E4EFE2;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+}
+
+.btn-lg {
+  padding: 0.95rem 1.4rem;
+  font-size: 1.12rem;
+  min-height: 54px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* =========================================================
+   TARJETA DE IA SIMULADA (COMÚN A LAS 3 INTERFACES)
+   ========================================================= */
+.ai-card {
+  background-color: var(--surface-white);
+  border: 2px solid var(--primary-green);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.3rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.ai-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.ai-badge {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ai-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-green-dark);
+}
+
+.ai-message {
+  margin-bottom: 0.9rem;
+  color: var(--text-dark);
+}
+
+.ai-modifier {
+  background-color: var(--bg-main);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ai-modifier select {
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--primary-green);
+  font-size: 0.95rem;
+}
+
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* =========================================================
+   INTERFAZ 1: PLANIFICADORES (FILTROS Y TARJETAS DE MERCADO)
+   ========================================================= */
+.filter-panel {
+  background-color: var(--surface-white);
+  padding: 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  align-items: end;
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-group label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary-green-dark);
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: #FFFFFF;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cards-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.two-cols {
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+}
+
+.three-cols {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.market-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-color);
+  border-top: 5px solid var(--primary-green);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.market-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.market-card h3 {
+  color: var(--primary-green-dark);
+  font-size: 1.2rem;
+}
+
+.status-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-open {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-closing {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.market-meta {
+  list-style: none;
+  font-size: 0.93rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.price-preview {
+  background-color: var(--bg-main);
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.price-preview strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--primary-green-dark);
+}
+
+/* =========================================================
+   INTERFAZ 2: EXPLORADORES (CATÁLOGO + LISTA DE COMPRAS)
+   ========================================================= */
+.category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cat-btn {
+  background-color: var(--surface-white);
+  color: var(--primary-green-dark);
+  border: 1.5px solid var(--primary-green);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-btn.active {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+}
+
+.explorer-layout {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.product-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.product-visual {
+  background-color: var(--bg-main);
+  border-radius: 8px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  position: relative;
+}
+
+.product-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: var(--accent-orange);
+  color: #1B2A1E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.product-card h3 {
+  font-size: 1.08rem;
+  color: var(--text-dark);
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-green-dark);
+}
+
+.shopping-list-panel {
+  background-color: var(--surface-white);
+  border: 2px solid var(--primary-green);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 90px;
+}
+
+.panel-header-dark {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge-orange {
+  background-color: var(--accent-orange);
+  color: #1B2A1E;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.panel-body {
+  padding: 1rem;
+}
+
+.shopping-list {
+  list-style: none;
+  max-height: 310px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.shopping-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.92rem;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mini-btn {
+  background-color: var(--bg-main);
+  border: 1px solid var(--primary-green);
+  color: var(--primary-green-dark);
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-btn.remove {
+  background-color: var(--error-bg);
+  border-color: #B91C1C;
+  color: #991B1B;
+}
+
+.list-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--primary-green);
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.list-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* =========================================================
+   INTERFAZ 3: ASISTENCIA DIGITAL (ACCESIBILIDAD REFORZADA)
+   ========================================================= */
+.accessible-wrapper {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.welcome-box {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+}
+
+.welcome-box h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.lead-text {
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.large-text {
+  font-size: 1.12rem;
+}
+
+.step-card {
+  background-color: var(--surface-white);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.step-card h3 {
+  color: var(--primary-green-dark);
+  font-size: 1.38rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--bg-main);
+}
+
+.large-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+}
+
+.large-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 1.12rem;
+  border: 2px solid var(--primary-green);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: var(--text-dark);
+}
+
+.form-field-lg {
+  margin-bottom: 1.25rem;
+}
+
+.accessible-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.qty-control-lg {
+  display: grid;
+  grid-template-columns: 70px 1fr 70px;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+  font-weight: 700;
+}
+
+.stock-result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 2px solid var(--primary-green);
+}
+
+.summary-card-lg {
+  border-color: var(--primary-green);
+  background-color: #FAFDF8;
+}
+
+.summary-details {
+  background-color: var(--surface-white);
+  padding: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.total-line-lg {
+  font-size: 1.3rem;
+  color: var(--primary-green-dark);
+  padding-top: 0.5rem;
+  border-top: 1.5px solid var(--border-color);
+}
+
+.accessible-buttons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   MODAL Y PIE DE PÁGINA
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(27, 42, 30, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 200;
+}
+
+.modal-box {
+  background-color: var(--surface-white);
+  max-width: 540px;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-footer {
+  padding: 0.9rem 1.25rem;
+  background-color: var(--bg-main);
+  text-align: right;
+}
+
+.main-footer {
+  background-color: var(--primary-green-dark);
+  color: #E2EFE5;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+   ========================================================= */
+@media (max-width: 860px) {
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-list-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tabs-nav {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}
